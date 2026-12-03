@@ -13,6 +13,11 @@ function say(message) {
   $("#status").textContent = message;
 }
 
+// Sin almacenamiento, el cambio existe solo mientras la página está abierta.
+function savedMessage(saved, temporary) {
+  return status === "no disponible" ? `${temporary} Solo hasta cerrar o recargar la página.` : saved;
+}
+
 function showStorageWarning() {
   const messages = {
     "dañado": "Los datos guardados están dañados y no se pueden leer. No se borraron. Para guardar partidas nuevas, primero bórralos.",
@@ -132,7 +137,7 @@ function submit(event) {
     const created = { id: newId(), ...game, creadoEn: new Date().toISOString() };
     if (commit((list) => [...list, created])) {
       stopEdit();
-      say(`Partida guardada.${hiddenNote(created)}`);
+      say(savedMessage("Partida guardada.", "Partida agregada.") + hiddenNote(created));
       $("#game").focus();
     }
     return;
@@ -145,7 +150,7 @@ function submit(event) {
   }
   if (commit((list) => list.map((item) => item.id === editingId ? { ...item, ...game } : item))) {
     stopEdit();
-    say(`Cambios guardados.${hiddenNote(game)}`);
+    say(savedMessage("Cambios guardados.", "Cambios hechos.") + hiddenNote(game));
     $("#history-title").focus();
   }
 }
