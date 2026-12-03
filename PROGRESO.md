@@ -5,10 +5,11 @@
 - 2026-12-03: repositorio y archivos iniciales creados.
 - 2026-12-03: fase 0. Estructura con rutas relativas. Abre en la raíz y en una subcarpeta, sin errores de consola. 1 prueba pasa.
 - 2026-12-03: fase 1. Diseño sin lógica, con ejemplos ficticios. Revisado a 390 y 1280 px, con texto al 200 %, contraste y foco.
+- 2026-12-03: fase 2. Cálculos y validación sin DOM. 38 pruebas pasan y detectan 18 alteraciones hechas a propósito.
 
 ## Pendiente
 
-- Fase 2: lógica y pruebas.
+- Fase 3: guardar las partidas y conectar el formulario.
 
 ## Decisiones
 
@@ -16,3 +17,5 @@
 - 2026-12-03: usar `python -m http.server` como servidor local, porque no instala nada.
 - 2026-12-03: guardar con la clave `registro-partidas-mesa.partidas.v1`, porque las páginas de un mismo dominio comparten `localStorage`.
 - 2026-12-03: al comparar nombres se quitan las tildes y se conserva la ñ, para no juntar «Peña» con «Pena».
+- 2026-12-03: poner las pruebas en `tests/tests.js` y dejar `tests.html` solo para mostrarlas, porque son muchas.
+- 2026-12-03: pasar la fecha de hoy como dato a la validación, para probarla con una fecha fija.
