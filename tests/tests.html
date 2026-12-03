@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <h1>Pruebas</h1>
+  <p id="resumen">Las pruebas no se ejecutaron.</p>
+  <ul id="resultados"></ul>
+  <script type="module">
+    import { STORAGE_KEY } from "../js/storage.js";
+
+    const results = [];
+
+    function test(name, run) {
+      try {
+        run();
+        results.push({ name, error: null });
+      } catch (error) {
+        results.push({ name, error: error.message });
+      }
+    }
+
+    function assert(condition, message) {
+      if (!condition) {
+        throw new Error(message);
+      }
+    }
+
+    test("La clave de almacenamiento incluye el proyecto y la versión", () => {
+      assert(STORAGE_KEY === "registro-partidas-mesa.partidas.v1", `La clave es ${STORAGE_KEY}`);
+    });
+
+    const failed = results.filter((result) => result.error);
+    document.querySelector("#resumen").textContent = `${results.length - failed.length} pasan, ${failed.length} fallan.`;
+    for (const { name, error } of results) {
+      const item = document.createElement("li");
+      item.textContent = error ? `Falla: ${name}. ${error}` : `Pasa: ${name}`;
+      document.querySelector("#resultados").append(item);
+    }
+  </script>
+</body>
+</html>
