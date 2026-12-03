@@ -50,38 +50,6 @@
           <legend>Jugadores</legend>
           <p id="players-hint" class="hint">De 2 a 8. Gana el puntaje más alto; si hay empate, ganan todos los empatados.</p>
           <ol id="players" class="players">
-            <li class="player">
-              <div class="field">
-                <label for="player-1-name">Nombre</label>
-                <input id="player-1-name" type="text" maxlength="30" autocomplete="off" aria-describedby="player-1-error">
-              </div>
-              <div class="field score-field">
-                <label for="player-1-score">Puntaje</label>
-                <input id="player-1-score" type="text" inputmode="text" aria-describedby="player-1-error">
-              </div>
-              <div class="check winner-field" hidden>
-                <input id="player-1-winner" type="checkbox">
-                <label for="player-1-winner">Ganó</label>
-              </div>
-              <button type="button" class="button small" aria-label="Quitar jugador 1">Quitar</button>
-              <p id="player-1-error" class="error"></p>
-            </li>
-            <li class="player">
-              <div class="field">
-                <label for="player-2-name">Nombre</label>
-                <input id="player-2-name" type="text" maxlength="30" autocomplete="off" aria-describedby="player-2-error">
-              </div>
-              <div class="field score-field">
-                <label for="player-2-score">Puntaje</label>
-                <input id="player-2-score" type="text" inputmode="text" aria-describedby="player-2-error">
-              </div>
-              <div class="check winner-field" hidden>
-                <input id="player-2-winner" type="checkbox">
-                <label for="player-2-winner">Ganó</label>
-              </div>
-              <button type="button" class="button small" aria-label="Quitar jugador 2">Quitar</button>
-              <p id="player-2-error" class="error"></p>
-            </li>
           </ol>
           <p id="players-error" class="error"></p>
           <button id="add-player" type="button" class="button">Agregar jugador</button>
@@ -101,9 +69,12 @@
     </section>
 
     <div class="results">
-      <p id="status" class="status" role="status"></p>
+      <div id="storage-warning" class="warning" role="alert" hidden>
+        <p id="storage-message"></p>
+        <button id="discard-damaged" type="button" class="button danger" hidden>Borrar los datos dañados</button>
+      </div>
 
-      <section class="panel" aria-labelledby="filters-title">
+      <section class="panel" aria-labelledby="filters-title" hidden>
         <h2 id="filters-title">Filtros</h2>
         <div class="filters">
           <div class="field">
@@ -122,60 +93,17 @@
       </section>
 
       <section class="panel" aria-labelledby="history-title">
-        <h2 id="history-title">Historial</h2>
+        <h2 id="history-title" tabindex="-1">Historial</h2>
         <p id="history-empty" class="empty" hidden>Sin partidas</p>
-        <!-- Ejemplos ficticios. Se quitan al conectar los datos. -->
-        <ul id="history" class="history">
-          <li class="game">
-            <div class="game-head">
-              <h3>Torres de Arcilla</h3>
-              <p class="meta"><time datetime="2026-11-28">28/11/2026</time> · 75 min</p>
-            </div>
-            <ul class="scores">
-              <li class="winner"><span>Lía</span> <span class="tag">Ganó</span> <span class="points">42</span></li>
-              <li><span>Bruno</span> <span class="points">37</span></li>
-              <li><span>Nico</span> <span class="points">-3</span></li>
-            </ul>
-            <p class="notes">Primera vez con el mapa grande.</p>
-            <div class="actions">
-              <button type="button" class="button small" aria-label="Editar Torres de Arcilla del 28/11/2026">Editar</button>
-              <button type="button" class="button small danger" aria-label="Eliminar Torres de Arcilla del 28/11/2026">Eliminar</button>
-            </div>
-          </li>
-          <li class="game">
-            <div class="game-head">
-              <h3>Faro y Niebla</h3>
-              <p class="meta"><time datetime="2026-11-15">15/11/2026</time></p>
-            </div>
-            <ul class="scores">
-              <li class="winner"><span>Bruno</span> <span class="tag">Ganó</span></li>
-              <li><span>Lía</span></li>
-            </ul>
-            <div class="actions">
-              <button type="button" class="button small" aria-label="Editar Faro y Niebla del 15/11/2026">Editar</button>
-              <button type="button" class="button small danger" aria-label="Eliminar Faro y Niebla del 15/11/2026">Eliminar</button>
-            </div>
-          </li>
-        </ul>
+        <ul id="history" class="history"></ul>
       </section>
 
-      <section class="panel" aria-labelledby="stats-title">
+      <section class="panel" aria-labelledby="stats-title" hidden>
         <h2 id="stats-title">Estadísticas</h2>
-        <p class="total"><strong id="total-games">2</strong> <span id="total-label">partidas</span></p>
+        <p class="total"><strong id="total-games">0</strong> <span id="total-label">partidas</span></p>
 
         <h3>Partidas por juego</h3>
-        <ul id="games-chart" class="chart">
-          <li>
-            <span class="chart-label">Torres de Arcilla</span>
-            <span class="chart-bar" aria-hidden="true"><span style="width: 100%"></span></span>
-            <span class="chart-value">1</span>
-          </li>
-          <li>
-            <span class="chart-label">Faro y Niebla</span>
-            <span class="chart-bar" aria-hidden="true"><span style="width: 100%"></span></span>
-            <span class="chart-value">1</span>
-          </li>
-        </ul>
+        <ul id="games-chart" class="chart"></ul>
 
         <h3 id="players-table-title">Jugadores</h3>
         <div class="table-wrap" role="region" aria-labelledby="players-table-title" tabindex="0">
@@ -183,10 +111,7 @@
             <thead>
               <tr><th scope="col">Jugador</th><th scope="col">Partidas</th><th scope="col">Victorias</th><th scope="col">% de victorias</th></tr>
             </thead>
-            <tbody id="players-table">
-              <tr><th scope="row">Lía</th><td>2</td><td>1</td><td>50.0 %</td></tr>
-              <tr><th scope="row">Bruno</th><td>2</td><td>1</td><td>50.0 %</td></tr>
-            </tbody>
+            <tbody id="players-table"></tbody>
           </table>
         </div>
 
@@ -196,14 +121,40 @@
             <thead>
               <tr><th scope="col">Juego</th><th scope="col">Promedio</th></tr>
             </thead>
-            <tbody id="averages-table">
-              <tr><th scope="row">Torres de Arcilla</th><td>25.3</td></tr>
-              <tr><th scope="row">Faro y Niebla</th><td>—</td></tr>
-            </tbody>
+            <tbody id="averages-table"></tbody>
           </table>
         </div>
       </section>
     </div>
   </main>
+
+  <p id="status" class="status" role="status"></p>
+
+  <template id="player-template">
+    <li class="player">
+      <div class="field">
+        <label data-for="name">Nombre</label>
+        <input data-part="name" type="text" maxlength="30" autocomplete="off">
+      </div>
+      <div class="field score-field">
+        <label data-for="score">Puntaje</label>
+        <input data-part="score" type="text" autocomplete="off">
+      </div>
+      <div class="check winner-field">
+        <input data-part="winner" type="checkbox">
+        <label data-for="winner">Ganó</label>
+      </div>
+      <button data-part="remove" type="button" class="button small">Quitar</button>
+      <p data-part="error" class="error"></p>
+    </li>
+  </template>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-message">
+    <p id="confirm-message"></p>
+    <div class="actions">
+      <button id="confirm-yes" type="button" class="button danger">Aceptar</button>
+      <button id="confirm-no" type="button" class="button">Cancelar</button>
+    </div>
+  </dialog>
 </body>
 </html>

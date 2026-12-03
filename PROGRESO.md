@@ -6,10 +6,11 @@
 - 2026-12-03: fase 0. Estructura con rutas relativas. Abre en la raíz y en una subcarpeta, sin errores de consola. 1 prueba pasa.
 - 2026-12-03: fase 1. Diseño sin lógica, con ejemplos ficticios. Revisado a 390 y 1280 px, con texto al 200 %, contraste y foco.
 - 2026-12-03: fase 2. Cálculos y validación sin DOM. 38 pruebas pasan y detectan 18 alteraciones hechas a propósito.
+- 2026-12-03: fase 3. Alta, edición, eliminación y guardado. 45 pruebas pasan y se recorrió la página con datos válidos, inválidos y dañados.
 
 ## Pendiente
 
-- Fase 3: guardar las partidas y conectar el formulario.
+- Fase 4: filtros y estadísticas.
 
 ## Decisiones
 
@@ -19,3 +20,6 @@
 - 2026-12-03: al comparar nombres se quitan las tildes y se conserva la ñ, para no juntar «Peña» con «Pena».
 - 2026-12-03: poner las pruebas en `tests/tests.js` y dejar `tests.html` solo para mostrarlas, porque son muchas.
 - 2026-12-03: pasar la fecha de hoy como dato a la validación, para probarla con una fecha fija.
+- 2026-12-03: separar `interfaz.js` y `formulario.js` de `app.js`, para que cada archivo haga una sola cosa.
+- 2026-12-03: adelantar a la fase 3 el aviso de datos dañados, porque guardar sin él podría borrar datos.
+- 2026-12-03: releer el almacenamiento antes de cada cambio, por si otra pestaña guardó algo.
