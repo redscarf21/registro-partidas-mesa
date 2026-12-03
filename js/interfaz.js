@@ -74,3 +74,48 @@ export function gameCard(game, { onEdit, onDelete }) {
   ]));
   return card;
 }
+
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+
+export function formatMonth(text) {
+  const [year, month] = text.split("-");
+  return `${MONTHS[Number(month) - 1]} de ${year}`;
+}
+
+// Cambia las opciones y conserva la elegida. Si ya no existe, vuelve a «Todos».
+export function fillSelect(select, options) {
+  const current = select.value;
+  select.replaceChildren(
+    element("option", { text: "Todos", value: "" }),
+    ...options.map(({ value, label }) => element("option", { text: label, value })),
+  );
+  select.value = options.some((option) => option.value === current) ? current : "";
+}
+
+function row(title, cells) {
+  return element("tr", {}, [
+    element("th", { text: title, scope: "row" }),
+    ...cells.map((text) => element("td", { text })),
+  ]);
+}
+
+function chartItem({ name, count, barPercent }) {
+  const bar = element("span");
+  bar.style.width = `${barPercent}%`;
+  return element("li", {}, [
+    element("span", { text: name, className: "chart-label" }),
+    element("span", { className: "chart-bar", "aria-hidden": "true" }, [bar]),
+    element("span", { text: String(count), className: "chart-value" }),
+  ]);
+}
+
+export function showStats(stats) {
+  $("#total-games").textContent = String(stats.total);
+  $("#total-label").textContent = stats.total === 1 ? "partida" : "partidas";
+  $("#stats-detail").hidden = stats.total === 0;
+  $("#games-chart").replaceChildren(...stats.byGame.map(chartItem));
+  $("#players-table").replaceChildren(...stats.byPlayer.map((one) =>
+    row(one.name, [String(one.played), String(one.wins), `${one.winPercent.toFixed(1)} %`])));
+  $("#averages-table").replaceChildren(...stats.byGame.map((item) =>
+    row(item.name, [item.average === null ? "—" : item.average.toFixed(1)])));
+}

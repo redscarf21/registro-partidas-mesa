@@ -1,7 +1,7 @@
 // Conecta la interfaz con la lógica.
-import { sortGames } from "./calculos.js";
+import { filterGames, getOptions, getStats, sortGames } from "./calculos.js";
 import { clearErrors, fillForm, readForm, resetForm, showErrors } from "./formulario.js";
-import { $, askConfirm, formatDate, gameCard } from "./interfaz.js";
+import { $, askConfirm, fillSelect, formatDate, formatMonth, gameCard, showStats } from "./interfaz.js";
 import { createStore, getBrowserStorage, STORAGE_KEY } from "./storage.js";
 import { toDateText, validateGame } from "./validacion.js";
 
@@ -24,11 +24,36 @@ function showStorageWarning() {
   $("#discard-damaged").hidden = status !== "dañado";
 }
 
-function render() {
-  const cards = sortGames(games).map((game) => gameCard(game, { onEdit: startEdit, onDelete: deleteGame }));
+function readFilters() {
+  return { game: $("#filter-game").value, player: $("#filter-player").value, month: $("#filter-month").value };
+}
+
+function fillFilters() {
+  const options = getOptions(games);
+  const toOption = ({ key, name }) => ({ value: key, label: name });
+  fillSelect($("#filter-game"), options.games.map(toOption));
+  fillSelect($("#filter-player"), options.players.map(toOption));
+  fillSelect($("#filter-month"), options.months.map((month) => ({ value: month, label: formatMonth(month) })));
+}
+
+// El historial y las estadísticas usan las mismas partidas visibles.
+function renderVisible() {
+  const visible = filterGames(games, readFilters());
+  const cards = sortGames(visible).map((game) => gameCard(game, { onEdit: startEdit, onDelete: deleteGame }));
   $("#history").replaceChildren(...cards);
-  $("#history-empty").hidden = games.length > 0;
+  $("#history-empty").hidden = visible.length > 0;
+  showStats(getStats(visible, games));
+}
+
+function render() {
+  fillFilters();
+  renderVisible();
   showStorageWarning();
+}
+
+// Aviso si los filtros esconden la partida recién guardada.
+function hiddenNote(game) {
+  return filterGames([game], readFilters()).length ? "" : " No se ve por los filtros elegidos.";
 }
 
 // Vuelve a leer antes de cambiar, por si otra pestaña guardó algo.
@@ -107,7 +132,7 @@ function submit(event) {
     const created = { id: newId(), ...game, creadoEn: new Date().toISOString() };
     if (commit((list) => [...list, created])) {
       stopEdit();
-      say("Partida guardada.");
+      say(`Partida guardada.${hiddenNote(created)}`);
       $("#game").focus();
     }
     return;
@@ -120,7 +145,7 @@ function submit(event) {
   }
   if (commit((list) => list.map((item) => item.id === editingId ? { ...item, ...game } : item))) {
     stopEdit();
-    say("Cambios guardados.");
+    say(`Cambios guardados.${hiddenNote(game)}`);
     $("#history-title").focus();
   }
 }
@@ -141,6 +166,9 @@ $("#cancel-edit").addEventListener("click", () => {
   say("Edición cancelada.");
   $("#game").focus();
 });
+for (const id of ["#filter-game", "#filter-player", "#filter-month"]) {
+  $(id).addEventListener("change", renderVisible);
+}
 $("#discard-damaged").addEventListener("click", discardDamaged);
 window.addEventListener("storage", (event) => {
   if (event.key === STORAGE_KEY || event.key === null) {
