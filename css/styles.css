@@ -84,6 +84,7 @@ h3 { font-size: 1rem; }
 }
 
 .panel,
+.stats-detail,
 form,
 fieldset {
   display: grid;
@@ -345,6 +346,11 @@ td {
 
 th:first-child {
   text-align: left;
+}
+
+tbody th {
+  min-width: 5rem;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 60rem) {

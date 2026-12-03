@@ -74,7 +74,7 @@
         <button id="discard-damaged" type="button" class="button danger" hidden>Borrar los datos dañados</button>
       </div>
 
-      <section class="panel" aria-labelledby="filters-title" hidden>
+      <section class="panel" aria-labelledby="filters-title">
         <h2 id="filters-title">Filtros</h2>
         <div class="filters">
           <div class="field">
@@ -98,31 +98,33 @@
         <ul id="history" class="history"></ul>
       </section>
 
-      <section class="panel" aria-labelledby="stats-title" hidden>
+      <section class="panel" aria-labelledby="stats-title">
         <h2 id="stats-title">Estadísticas</h2>
         <p class="total"><strong id="total-games">0</strong> <span id="total-label">partidas</span></p>
 
-        <h3>Partidas por juego</h3>
-        <ul id="games-chart" class="chart"></ul>
+        <div id="stats-detail" class="stats-detail" hidden>
+          <h3>Partidas por juego</h3>
+          <ul id="games-chart" class="chart"></ul>
 
-        <h3 id="players-table-title">Jugadores</h3>
-        <div class="table-wrap" role="region" aria-labelledby="players-table-title" tabindex="0">
-          <table>
-            <thead>
-              <tr><th scope="col">Jugador</th><th scope="col">Partidas</th><th scope="col">Victorias</th><th scope="col">% de victorias</th></tr>
-            </thead>
-            <tbody id="players-table"></tbody>
-          </table>
-        </div>
+          <h3 id="players-table-title">Jugadores</h3>
+          <div class="table-wrap" role="region" aria-labelledby="players-table-title" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Jugador</th><th scope="col">Partidas</th><th scope="col">Victorias</th><th scope="col">% de victorias</th></tr>
+              </thead>
+              <tbody id="players-table"></tbody>
+            </table>
+          </div>
 
-        <h3 id="averages-title">Puntaje promedio</h3>
-        <div class="table-wrap" role="region" aria-labelledby="averages-title" tabindex="0">
-          <table>
-            <thead>
-              <tr><th scope="col">Juego</th><th scope="col">Promedio</th></tr>
-            </thead>
-            <tbody id="averages-table"></tbody>
-          </table>
+          <h3 id="averages-title">Puntaje promedio</h3>
+          <div class="table-wrap" role="region" aria-labelledby="averages-title" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Juego</th><th scope="col">Promedio</th></tr>
+              </thead>
+              <tbody id="averages-table"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>

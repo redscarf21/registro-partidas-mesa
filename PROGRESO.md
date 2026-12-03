@@ -7,10 +7,11 @@
 - 2026-12-03: fase 1. Diseño sin lógica, con ejemplos ficticios. Revisado a 390 y 1280 px, con texto al 200 %, contraste y foco.
 - 2026-12-03: fase 2. Cálculos y validación sin DOM. 38 pruebas pasan y detectan 18 alteraciones hechas a propósito.
 - 2026-12-03: fase 3. Alta, edición, eliminación y guardado. 45 pruebas pasan y se recorrió la página con datos válidos, inválidos y dañados.
+- 2026-12-03: fase 4. Filtros combinables y estadísticas. Con 500 partidas los totales en pantalla coinciden con las visibles. 45 pruebas pasan.
 
 ## Pendiente
 
-- Fase 4: filtros y estadísticas.
+- Fase 5: casos límite.
 
 ## Decisiones
 
@@ -23,3 +24,4 @@
 - 2026-12-03: separar `interfaz.js` y `formulario.js` de `app.js`, para que cada archivo haga una sola cosa.
 - 2026-12-03: adelantar a la fase 3 el aviso de datos dañados, porque guardar sin él podría borrar datos.
 - 2026-12-03: releer el almacenamiento antes de cada cambio, por si otra pestaña guardó algo.
+- 2026-12-03: avisar cuando los filtros esconden la partida recién guardada, para que no parezca perdida.
