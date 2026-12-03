@@ -1,6 +1,6 @@
-import { STORAGE_KEY } from "../js/storage.js";
+import { createStore, STORAGE_KEY } from "../js/storage.js";
 import { cleanText, filterGames, getOptions, getStats, getWinners, normalize, sortGames } from "../js/calculos.js";
-import { isRealDate, parseInteger, toDateText, validateGame } from "../js/validacion.js";
+import { isRealDate, isStoredGame, parseInteger, toDateText, validateGame } from "../js/validacion.js";
 
 const results = [];
 
@@ -238,6 +238,72 @@ test("Con puntaje ignora las marcas de ganador", () => {
 test("Conserva los símbolos como texto", () => {
   const { game: saved } = validateGame(draft({ juego: "<b>Dados & \"Cía\"</b>" }), TODAY);
   assertEqual(saved.juego, "<b>Dados & \"Cía\"</b>");
+});
+
+// Guardado
+function fakeStorage(initial = null) {
+  let value = initial;
+  return {
+    getItem: () => value,
+    setItem: (key, text) => { value = text; },
+    removeItem: () => { value = null; },
+    peek: () => value,
+  };
+}
+test("Sin datos empieza con la lista vacía", () => {
+  assertEqual(createStore(fakeStorage()).load(), { status: "ok", games: [] });
+});
+test("Guarda y vuelve a leer lo mismo", () => {
+  const store = createStore(fakeStorage());
+  assertEqual(store.save(sample), { ok: true });
+  assertEqual(store.load(), { status: "ok", games: sample });
+});
+test("Los datos dañados se detectan y no se sobrescriben", () => {
+  const duplicated = JSON.stringify([sample[0], sample[0]]);
+  for (const bad of ["{", "null", "{}", "[1]", "", JSON.stringify([{ ...sample[0], ganadores: [] }]), duplicated]) {
+    const storage = fakeStorage(bad);
+    const store = createStore(storage);
+    assertEqual(store.load(), { status: "dañado", games: [] });
+    assertEqual(store.save(sample), { ok: false, reason: "dañado" });
+    assertEqual(storage.peek(), bad);
+  }
+});
+test("Solo borra los datos dañados cuando se pide", () => {
+  const storage = fakeStorage("{");
+  const store = createStore(storage);
+  store.discardDamaged();
+  assertEqual(storage.peek(), null);
+  assertEqual(store.save(sample), { ok: true });
+  store.discardDamaged();
+  assertEqual(store.load().games.length, sample.length);
+});
+test("Sin almacenamiento avisa y no falla", () => {
+  for (const storage of [null, { getItem() { throw new Error("bloqueado"); } }]) {
+    const store = createStore(storage);
+    assertEqual(store.load(), { status: "no disponible", games: [] });
+    assertEqual(store.save(sample), { ok: false, reason: "no disponible" });
+  }
+});
+test("Con el almacenamiento lleno conserva lo anterior", () => {
+  const storage = fakeStorage(JSON.stringify([sample[0]]));
+  storage.setItem = () => { throw new Error("lleno"); };
+  const store = createStore(storage);
+  assertEqual(store.save(sample), { ok: false, reason: "lleno" });
+  assertEqual(store.load().games, [sample[0]]);
+});
+test("Rechaza partidas guardadas con datos inválidos", () => {
+  const base = sample[0];
+  const bad = [
+    { id: "" }, { juego: " " }, { fecha: "2026-02-30" }, { duracionMin: 0 }, { usaPuntaje: "si" }, { notas: null },
+    { creadoEn: "ayer" }, { ganadores: ["Nadie"] }, { jugadores: [base.jugadores[0]] },
+    { jugadores: [{ nombre: "Ana", puntaje: 1.5 }, { nombre: "Bruno", puntaje: 1 }] },
+    { jugadores: [{ nombre: "Ana", puntaje: 1 }, { nombre: "aná", puntaje: 1 }], ganadores: ["Ana"] },
+    { usaPuntaje: false }, { jugadores: [null, null] },
+  ];
+  assert(isStoredGame(base));
+  for (const change of bad) {
+    assert(!isStoredGame({ ...base, ...change }), `Se aceptó ${JSON.stringify(change)}`);
+  }
 });
 
 const failed = results.filter((result) => result.error);

@@ -127,3 +127,36 @@ export function validateGame(draft, today) {
     },
   };
 }
+
+function isText(value, max, min = 1) {
+  return typeof value === "string" && value.length >= min && value.length <= max;
+}
+
+function isIntegerIn(value, min, max) {
+  return Number.isInteger(value) && value >= min && value <= max;
+}
+
+// Comprueba la forma de una partida leída del almacenamiento.
+export function isStoredGame(game) {
+  if (typeof game !== "object" || game === null || !Array.isArray(game.jugadores) || !Array.isArray(game.ganadores)) {
+    return false;
+  }
+  const validPlayers = game.jugadores.every((player) =>
+    typeof player === "object" && player !== null &&
+    isText(player.nombre, LIMITS.player) && cleanText(player.nombre) !== "" &&
+    (game.usaPuntaje ? isIntegerIn(player.puntaje, LIMITS.minScore, LIMITS.maxScore) : player.puntaje === null));
+  if (!validPlayers) {
+    return false;
+  }
+  const names = game.jugadores.map((player) => player.nombre);
+  return isText(game.id, 100) &&
+    isText(game.juego, LIMITS.game) && cleanText(game.juego) !== "" &&
+    typeof game.fecha === "string" && isRealDate(game.fecha) &&
+    (game.duracionMin === null || isIntegerIn(game.duracionMin, LIMITS.minDuration, LIMITS.maxDuration)) &&
+    typeof game.usaPuntaje === "boolean" &&
+    names.length >= LIMITS.minPlayers && names.length <= LIMITS.maxPlayers &&
+    new Set(names.map(normalize)).size === names.length &&
+    game.ganadores.length > 0 && game.ganadores.every((winner) => names.includes(winner)) &&
+    isText(game.notas, LIMITS.notes, 0) &&
+    isText(game.creadoEn, 40) && !Number.isNaN(Date.parse(game.creadoEn));
+}
