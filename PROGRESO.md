@@ -10,11 +10,10 @@
 - 2026-12-03: fase 4. Filtros combinables y estadísticas. Con 500 partidas los totales en pantalla coinciden con las visibles. 45 pruebas pasan.
 - 2026-12-03: fase 5. Confirmación al borrar puntajes y recorrido de los casos límite, también sin almacenamiento, sin espacio y solo con teclado. 45 pruebas pasan.
 - 2026-12-03: fase 6. Publicado en GitHub Pages; 45 pruebas pasan allí y una partida sobrevive a la recarga. README y capturas.
+- 2026-12-03: Pull Requests 1 a 7 fusionados. La persona dueña dio el proyecto por terminado y se creó la etiqueta `v1.0.0` en `7f8289f`.
 
 ## Pendiente
 
-- Que la persona dueña abra las pruebas y la página.
-- Etiqueta `v1.0.0`.
 - Probar en Firefox y en un teléfono real.
 
 ## Decisiones
