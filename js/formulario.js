@@ -1,5 +1,5 @@
 // Formulario de partidas: filas de jugadores, lectura de los datos y errores junto a cada campo.
-import { $ } from "./interfaz.js";
+import { $, askConfirm } from "./interfaz.js";
 import { LIMITS } from "./validacion.js";
 
 const form = $("#game-form");
@@ -125,5 +125,21 @@ export function fillForm(game) {
   clearErrors();
 }
 
+// Si ya hay puntajes escritos, pide confirmación antes de borrarlos.
+async function changeUsesScore() {
+  const scores = rows().map((row) => part(row, "score"));
+  if (!usesScore.checked && scores.some((input) => input.value.trim())) {
+    if (!await askConfirm("Se borrarán los puntajes escritos. ¿Continuar?", "Borrar puntajes")) {
+      usesScore.checked = true;
+      return;
+    }
+    for (const input of scores) {
+      input.value = "";
+    }
+  }
+  clearErrors();
+  refreshRows();
+}
+
 $("#add-player").addEventListener("click", () => part(addRow(), "name").focus());
-usesScore.addEventListener("change", refreshRows);
+usesScore.addEventListener("change", changeUsesScore);

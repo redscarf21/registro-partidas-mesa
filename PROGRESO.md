@@ -8,10 +8,11 @@
 - 2026-12-03: fase 2. Cálculos y validación sin DOM. 38 pruebas pasan y detectan 18 alteraciones hechas a propósito.
 - 2026-12-03: fase 3. Alta, edición, eliminación y guardado. 45 pruebas pasan y se recorrió la página con datos válidos, inválidos y dañados.
 - 2026-12-03: fase 4. Filtros combinables y estadísticas. Con 500 partidas los totales en pantalla coinciden con las visibles. 45 pruebas pasan.
+- 2026-12-03: fase 5. Confirmación al borrar puntajes y recorrido de los casos límite, también sin almacenamiento, sin espacio y solo con teclado. 45 pruebas pasan.
 
 ## Pendiente
 
-- Fase 5: casos límite.
+- Fase 6: README, publicación y cierre.
 
 ## Decisiones
 
