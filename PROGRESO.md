@@ -4,10 +4,11 @@
 
 - 2026-12-03: repositorio y archivos iniciales creados.
 - 2026-12-03: fase 0. Estructura con rutas relativas. Abre en la raíz y en una subcarpeta, sin errores de consola. 1 prueba pasa.
+- 2026-12-03: fase 1. Diseño sin lógica, con ejemplos ficticios. Revisado a 390 y 1280 px, con texto al 200 %, contraste y foco.
 
 ## Pendiente
 
-- Fase 1: diseño de la página.
+- Fase 2: lógica y pruebas.
 
 ## Decisiones
 
